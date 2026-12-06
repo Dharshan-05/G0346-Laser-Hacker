@@ -76,3 +76,4 @@
 - [079] Verify pause overlay backdrop blur
 - [080] Verify pause stops animation loop
 - [081] Verify pause halts blocker movement
+- [082] Verify resume restores exact game state
