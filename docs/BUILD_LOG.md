@@ -27,3 +27,4 @@
 - [030] Verify pause stops animation loop
 - [031] Verify pause halts blocker movement
 - [032] Verify resume restores exact game state
+- [033] Verify restart resets timer and moves
