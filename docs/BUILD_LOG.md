@@ -21,3 +21,4 @@
 - [024] Verify particle system spawn cap
 - [025] Verify particle velocity damping
 - [026] Verify hacker operative floor pad pulse
+- [027] Verify industrial tile grid contrast
