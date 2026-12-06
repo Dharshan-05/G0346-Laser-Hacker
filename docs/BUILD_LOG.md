@@ -11,3 +11,4 @@
 - [014] Verify ray-segment epsilon tolerance
 - [015] Verify ray-AABB corner collision handling
 - [016] Verify ray-circle receiver intersection
+- [017] Verify reflection normal orientation guard
