@@ -24,3 +24,4 @@
 - [027] Verify industrial tile grid contrast
 - [028] Verify hazard tripwire stripe rendering
 - [029] Verify pause overlay backdrop blur
+- [030] Verify pause stops animation loop
