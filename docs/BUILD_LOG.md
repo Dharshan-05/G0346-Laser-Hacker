@@ -5,3 +5,4 @@
 - [008] Verify Level 1 emitter alignment
 - [009] Verify Level 1 mirror pivot geometry
 - [010] Verify Level 1 receiver hitbox radius
+- [011] Verify Level 2 dual-mirror reflection path
