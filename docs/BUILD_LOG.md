@@ -31,3 +31,4 @@
 - [034] Verify victory star rating thresholds
 - [035] Verify Level 2 unlock persistence
 - [036] Verify corrupted localStorage recovery
+- [037] Verify mute toggle audio context guard
