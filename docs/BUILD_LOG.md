@@ -17,3 +17,4 @@
 - [020] Verify unified beam render and collision path
 - [021] Verify laser outer crimson bloom pass
 - [022] Verify laser white-hot core pass
+- [023] Verify impact flare rendering
