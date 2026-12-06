@@ -91,3 +91,4 @@
 - [094] Verify ESC pause/resume toggle
 - [095] Verify right-click context menu suppression
 - [096] Verify mobile touch mirror selection
+- [097] Verify mobile mirror drag clamping
