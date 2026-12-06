@@ -1,14 +1,30 @@
+import { areAllReceiversActivated } from './receiver.js';
+
 /**
- * Evaluates receiver activation and alarm tripwire/timeout failure states.
+ * Evaluates receiver activation, camera detection, laser contact, hazard tripwires, and timeouts.
  */
-export function evaluateAlarmState({ laserResult, receiver, timeRemaining, timeLimit }) {
-  const receiverActivated = Boolean(laserResult && laserResult.receiverHitId === receiver.id);
-  const hazardTriggered = Boolean(laserResult && laserResult.hazardHitId);
+export function evaluateAlarmState({
+  laserResult,
+  receivers = [],
+  receiver = null,
+  cameraDetected = false,
+  timeRemaining = 0,
+  timeLimit = null
+}) {
+  const recList = receivers.length ? receivers : receiver ? [receiver] : [];
+  const hitIds = laserResult?.receiverHitIds ?? (laserResult?.receiverHitId ? [laserResult.receiverHitId] : []);
+  const receiverActivated = areAllReceiversActivated(recList, hitIds);
 
   let alarmTriggered = false;
   let failureReason = null;
 
-  if (hazardTriggered) {
+  if (cameraDetected) {
+    alarmTriggered = true;
+    failureReason = 'Detected by security camera!';
+  } else if (laserResult?.playerHit) {
+    alarmTriggered = true;
+    failureReason = 'Operative touched an active security laser!';
+  } else if (laserResult?.hazardHitId) {
     alarmTriggered = true;
     failureReason = 'Laser struck a security tripwire sensor!';
   } else if (timeLimit !== null && timeLimit > 0 && timeRemaining <= 0) {
