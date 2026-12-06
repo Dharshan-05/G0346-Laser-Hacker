@@ -42,3 +42,4 @@
 - [045] Verify right-click context menu suppression
 - [046] Verify mobile touch mirror selection
 - [047] Verify mobile mirror drag clamping
+- [048] Verify mobile rotate bar visibility
