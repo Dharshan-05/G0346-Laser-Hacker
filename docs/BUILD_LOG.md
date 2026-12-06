@@ -40,3 +40,4 @@
 - [043] Verify fine rotation shortcuts Q and E
 - [044] Verify ESC pause/resume toggle
 - [045] Verify right-click context menu suppression
+- [046] Verify mobile touch mirror selection
