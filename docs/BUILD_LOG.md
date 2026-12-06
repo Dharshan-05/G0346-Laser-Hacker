@@ -64,3 +64,4 @@
 - [067] Verify reflection normal orientation guard
 - [068] Verify max reflection infinite-loop cap
 - [069] Verify ray origin offset after bounce
+- [070] Verify unified beam render and collision path
