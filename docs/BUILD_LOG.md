@@ -44,3 +44,4 @@
 - [047] Verify mobile mirror drag clamping
 - [048] Verify mobile rotate bar visibility
 - [049] Verify responsive layout below 900px
+- [050] Verify compact HUD below 560px
