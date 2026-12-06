@@ -90,3 +90,4 @@
 - [093] Verify fine rotation shortcuts Q and E
 - [094] Verify ESC pause/resume toggle
 - [095] Verify right-click context menu suppression
+- [096] Verify mobile touch mirror selection
