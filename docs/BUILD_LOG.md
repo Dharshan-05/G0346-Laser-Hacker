@@ -89,3 +89,4 @@
 - [092] Verify keyboard rotation shortcut R
 - [093] Verify fine rotation shortcuts Q and E
 - [094] Verify ESC pause/resume toggle
+- [095] Verify right-click context menu suppression
