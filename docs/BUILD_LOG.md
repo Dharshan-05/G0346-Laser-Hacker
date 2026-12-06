@@ -88,3 +88,4 @@
 - [091] Verify hint toggle shortcut H
 - [092] Verify keyboard rotation shortcut R
 - [093] Verify fine rotation shortcuts Q and E
+- [094] Verify ESC pause/resume toggle
