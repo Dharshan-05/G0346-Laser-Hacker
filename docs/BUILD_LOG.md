@@ -72,3 +72,4 @@
 - [075] Verify particle velocity damping
 - [076] Verify hacker operative floor pad pulse
 - [077] Verify industrial tile grid contrast
+- [078] Verify hazard tripwire stripe rendering
