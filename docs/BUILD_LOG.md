@@ -68,3 +68,4 @@
 - [071] Verify laser outer crimson bloom pass
 - [072] Verify laser white-hot core pass
 - [073] Verify impact flare rendering
+- [074] Verify particle system spawn cap
