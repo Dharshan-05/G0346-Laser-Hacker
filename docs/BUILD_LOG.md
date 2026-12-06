@@ -52,3 +52,4 @@
 - [055] Verify HTTP 200 for all ES modules
 - [056] Verify menu button hover transitions
 - [057] Verify crimson corner bracket alignment
+- [058] Verify Level 1 emitter alignment
