@@ -30,3 +30,4 @@
 - [033] Verify restart resets timer and moves
 - [034] Verify victory star rating thresholds
 - [035] Verify Level 2 unlock persistence
+- [036] Verify corrupted localStorage recovery
