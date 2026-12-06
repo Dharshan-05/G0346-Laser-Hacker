@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0346: LASER HACKER</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;700;800;900&family=Rajdhani:wght@500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Tech Corner Brackets -->
+    <div class="tech-frame-corners" aria-hidden="true">
+      <span class="corner tl"></span>
+      <span class="corner tr"></span>
+      <span class="corner bl"></span>
+      <span class="corner br"></span>
+    </div>
+
+    <!-- SCREEN 1: MAIN MENU -->
+    <section id="screen-menu" class="screen active" aria-label="Main Menu">
+      <div class="menu-bg-layer">
+        <img src="./assets/backgrounds/menu-bg.jpg" alt="Laser Hacker Operative" class="menu-bg-img" onerror="this.style.display='none'" />
+        <div class="menu-bg-vignette"></div>
+        <div class="menu-scanlines"></div>
+      </div>
+
+      <div class="menu-top-badge">
+        <span class="badge-code">G0346</span>
+        <span class="badge-sep">//</span>
+        <span class="badge-status">SYS.ONLINE</span>
+      </div>
+
+      <div class="menu-content">
+        <div class="menu-right-col">
+          <header class="logo-block">
+            <div class="logo-top-row">
+              <h1 class="logo-laser">LASER</h1>
+              <span class="logo-reticle" aria-hidden="true">
+                <svg viewBox="0 0 64 64" class="reticle-svg">
+                  <circle cx="32" cy="32" r="18" fill="none" stroke="currentColor" stroke-width="2.5" />
+                  <circle cx="32" cy="32" r="5" fill="currentColor" />
+                  <line x1="32" y1="4" x2="32" y2="20" stroke="currentColor" stroke-width="2.5" />
+                  <line x1="32" y1="44" x2="32" y2="60" stroke="currentColor" stroke-width="2.5" />
+                  <line x1="4" y1="32" x2="20" y2="32" stroke="currentColor" stroke-width="2.5" />
+                  <line x1="44" y1="32" x2="60" y2="32" stroke="currentColor" stroke-width="2.5" />
+                </svg>
+              </span>
+            </div>
+            <div class="logo-hacker">HACKER</div>
+            <p class="logo-tagline">// REDIRECT &bull; DISABLE &bull; ESCAPE //</p>
+          </header>
+
+          <nav class="menu-nav" aria-label="Primary Navigation">
+            <button id="btn-menu-play" class="cyber-btn cyber-btn-primary" data-action="play">
+              <span class="btn-icon">&#9654;</span>
+              <span class="btn-label">PLAY</span>
+            </button>
+            <button id="btn-menu-levels" class="cyber-btn" data-action="levels">
+              <span class="btn-icon">&#9638;</span>
+              <span class="btn-label">LEVEL SELECT</span>
+            </button>
+            <button id="btn-menu-instructions" class="cyber-btn" data-action="instructions">
+              <span class="btn-icon">&#9432;</span>
+              <span class="btn-label">INSTRUCTIONS</span>
+            </button>
+            <button id="btn-menu-settings" class="cyber-btn" data-action="settings">
+              <span class="btn-icon">&#9881;</span>
+              <span class="btn-label">SETTINGS</span>
+            </button>
+            <button id="btn-menu-quit" class="cyber-btn" data-action="quit">
+              <span class="btn-icon">&#9099;</span>
+              <span class="btn-label">QUIT</span>
+            </button>
+          </nav>
+        </div>
+      </div>
+
+      <footer class="menu-footer">
+        <span class="footer-slashes">//</span>
+        <span class="footer-motto">THINK &bull; REDIRECT &bull; WIN</span>
+      </footer>
+    </section>
+
+    <!-- SCREEN 2: LEVEL SELECT -->
+    <section id="screen-levels" class="screen" aria-label="Level Selection">
+      <div class="subscreen-container">
+        <header class="subscreen-header">
+          <div>
+            <span class="subscreen-kicker">G0346 // MISSION ARCHIVE</span>
+            <h2 class="subscreen-title">LEVEL SELECT</h2>
+          </div>
+          <button id="btn-levels-back" class="cyber-btn cyber-btn-compact">
+            <span class="btn-icon">&#8592;</span>
+            <span class="btn-label">BACK</span>
+          </button>
+        </header>
+
+        <div id="level-cards-grid" class="level-cards-grid">
+          <!-- Populated dynamically by menu.js -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 3: INSTRUCTIONS -->
+    <section id="screen-instructions" class="screen" aria-label="Instructions">
+      <div class="subscreen-container">
+        <header class="subscreen-header">
+          <div>
+            <span class="subscreen-kicker">G0346 // FIELD MANUAL</span>
+            <h2 class="subscreen-title">INSTRUCTIONS</h2>
+          </div>
+          <button id="btn-instructions-back" class="cyber-btn cyber-btn-compact">
+            <span class="btn-icon">&#8592;</span>
+            <span class="btn-label">BACK</span>
+          </button>
+        </header>
+
+        <div class="instructions-grid">
+          <article class="info-panel">
+            <h3>MISSION OBJECTIVE</h3>
+            <p>
+              Redirect the security laser beam from the <strong class="text-red">Laser Emitter</strong>
+              into the <strong class="text-green">Alarm Receiver</strong> using reflective mirrors.
+              Disarming the receiver unlocks the facility exit.
+            </p>
+            <p>
+              In advanced sectors, <strong class="text-red">Moving Security Blockers</strong> patrol the room.
+              If a blocker or hazard intercepts your beam or triggers the security floor sensor, the alarm will sound!
+            </p>
+          </article>
+
+          <article class="info-panel">
+            <h3>DESKTOP CONTROLS</h3>
+            <ul class="controls-list">
+              <li><kbd>LEFT CLICK</kbd> Select mirror</li>
+              <li><kbd>DRAG</kbd> Move mirror (when unlocked in sector)</li>
+              <li><kbd>RIGHT CLICK</kbd> or <kbd>R</kbd> Rotate selected mirror (+15&deg;)</li>
+              <li><kbd>Q</kbd> / <kbd>E</kbd> Fine rotate (-5&deg; / +5&deg;)</li>
+              <li><kbd>H</kbd> Toggle tactical hint</li>
+              <li><kbd>ESC</kbd> Pause / Resume mission</li>
+            </ul>
+          </article>
+
+          <article class="info-panel">
+            <h3>MOBILE &amp; TOUCH</h3>
+            <ul class="controls-list">
+              <li><kbd>TAP</kbd> Select mirror</li>
+              <li><kbd>DRAG</kbd> Reposition movable mirror</li>
+              <li><kbd>ROTATE BUTTONS</kbd> Use on-screen -15&deg; / +15&deg; controls</li>
+            </ul>
+          </article>
+
+          <article class="info-panel">
+            <h3>SCORING &amp; STARS</h3>
+            <ul class="controls-list">
+              <li><span>Base Completion</span> <strong class="text-green">+500 PTS</strong></li>
+              <li><span>Efficiency Bonus</span> <strong class="text-silver">Fewer rotations = higher bonus</strong></li>
+              <li><span>Time Bonus</span> <strong class="text-silver">Faster disarm = up to +300 PTS</strong></li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 4: SETTINGS -->
+    <section id="screen-settings" class="screen" aria-label="Settings">
+      <div class="subscreen-container subscreen-narrow">
+        <header class="subscreen-header">
+          <div>
+            <span class="subscreen-kicker">G0346 // SYSTEM CONFIG</span>
+            <h2 class="subscreen-title">SETTINGS</h2>
+          </div>
+          <button id="btn-settings-back" class="cyber-btn cyber-btn-compact">
+            <span class="btn-icon">&#8592;</span>
+            <span class="btn-label">BACK</span>
+          </button>
+        </header>
+
+        <div class="settings-panel">
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-mute">AUDIO OUTPUT</label>
+              <span class="setting-desc">Enable or mute all sound effects and ambience</span>
+            </div>
+            <button id="setting-mute" class="toggle-btn" type="button" aria-pressed="false">UNMUTED</button>
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-sfx-volume">SFX VOLUME</label>
+              <span class="setting-desc" id="sfx-volume-val">75%</span>
+            </div>
+            <input id="setting-sfx-volume" type="range" min="0" max="100" value="75" class="cyber-slider" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-ambience-volume">AMBIENCE VOLUME</label>
+              <span class="setting-desc" id="ambience-volume-val">40%</span>
+            </div>
+            <input id="setting-ambience-volume" type="range" min="0" max="100" value="40" class="cyber-slider" />
+          </div>
+
+          <div class="setting-row">
+            <div class="setting-info">
+              <label for="setting-hints">TACTICAL HINTS</label>
+              <span class="setting-desc">Show hint panel during missions</span>
+            </div>
+            <button id="setting-hints" class="toggle-btn active" type="button" aria-pressed="true">ON</button>
+          </div>
+
+          <div class="setting-row setting-danger">
+            <div class="setting-info">
+              <label>RESET PROGRESS</label>
+              <span class="setting-desc">Clear saved best scores and level unlocks</span>
+            </div>
+            <button id="btn-reset-progress" class="cyber-btn cyber-btn-danger-sm" type="button">RESET DATA</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SCREEN 5: GAMEPLAY -->
+    <section id="screen-game" class="screen" aria-label="Gameplay">
+      <!-- Top HUD -->
+      <header class="game-hud-top">
+        <div class="hud-left-group">
+          <div class="hud-stat">
+            <span class="hud-label">LEVEL</span>
+            <span id="hud-level" class="hud-value"><em class="text-red">01</em> / 02</span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">SCORE</span>
+            <span class="hud-value"><span class="hud-star">&#9733;</span> <span id="hud-score">0</span></span>
+          </div>
+          <div class="hud-stat">
+            <span class="hud-label">TIMER</span>
+            <span class="hud-value"><span class="hud-clock">&#9201;</span> <span id="hud-timer">&infin;</span></span>
+          </div>
+        </div>
+
+        <div class="hud-center-status">
+          <span id="hud-security-badge" class="security-badge armed">SECURITY: ARMED</span>
+        </div>
+
+        <div class="hud-right-actions">
+          <button id="btn-hud-pause" class="hud-icon-btn" title="Pause (ESC)" aria-label="Pause Game">
+            <span>&#10074;&#10074;</span>
+          </button>
+          <button id="btn-hud-restart" class="hud-icon-btn" title="Restart Level" aria-label="Restart Level">
+            <span>&#8635;</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Workspace: Canvas + Right Sidebar -->
+      <div class="game-main-area">
+        <div class="canvas-stage-wrapper">
+          <canvas id="game-canvas" width="960" height="580"></canvas>
+
+          <!-- Touch / Quick Mirror Controls Bar (visible when mirror selected or on mobile) -->
+          <div id="mirror-controls-bar" class="mirror-controls-bar hidden">
+            <span id="selected-mirror-label" class="mirror-badge">MIRROR #1 &bull; 45&deg;</span>
+            <div class="mirror-btn-group">
+              <button id="btn-rotate-ccw" class="control-pill-btn" type="button" title="Rotate -15° (Q)">&#8634; -15&deg;</button>
+              <button id="btn-rotate-fine-ccw" class="control-pill-btn" type="button" title="Fine -5°">-5&deg;</button>
+              <button id="btn-rotate-fine-cw" class="control-pill-btn" type="button" title="Fine +5°">+5&deg;</button>
+              <button id="btn-rotate-cw" class="control-pill-btn primary" type="button" title="Rotate +15° (R / Right-Click)">&#8635; +15&deg;</button>
+            </div>
+          </div>
+        </div>
+
+        <aside class="game-sidebar" aria-label="Mission Info">
+          <div class="sidebar-panel objective-panel">
+            <div class="panel-header-red">OBJECTIVE</div>
+            <div class="panel-body">
+              <p id="hud-objective-text">
+                <strong class="text-red">R</strong>edirect the security laser to <strong class="text-red">d</strong>isable the alarm.
+              </p>
+              <div class="sector-meta">
+                <span id="hud-sector-name">TRAINING PROTOCOL</span>
+              </div>
+            </div>
+          </div>
+
+          <div id="hud-hint-panel" class="sidebar-panel hint-panel">
+            <div class="panel-header-hint">
+              <span class="hint-bulb">&#128161;</span>
+              <span>Hint:</span>
+            </div>
+            <div class="panel-body">
+              <p id="hud-hint-text">Click a mirror to select it. Right-click or press R to rotate the beam toward the green receiver.</p>
+            </div>
+          </div>
+
+          <div class="sidebar-panel telemetry-panel">
+            <div class="panel-header-dark">TELEMETRY</div>
+            <div class="panel-body telemetry-rows">
+              <div class="tele-row">
+                <span>BOUNCES</span>
+                <strong id="hud-bounces">0</strong>
+              </div>
+              <div class="tele-row">
+                <span>MOVES</span>
+                <strong id="hud-moves">0</strong>
+              </div>
+              <div class="tele-row">
+                <span>RECEIVER</span>
+                <strong id="hud-receiver-state" class="text-red">LOCKED</strong>
+              </div>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- OVERLAY: PAUSE MENU -->
+    <div id="overlay-pause" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Paused">
+      <div class="modal-card modal-pause">
+        <div class="modal-heading-wrap">
+          <h2 class="modal-title-paused">PAUSED</h2>
+        </div>
+        <div class="modal-btn-stack">
+          <button id="btn-pause-resume" class="cyber-btn cyber-btn-primary">
+            <span class="btn-icon">&#9654;</span>
+            <span class="btn-label">RESUME</span>
+          </button>
+          <button id="btn-pause-restart" class="cyber-btn">
+            <span class="btn-icon">&#8635;</span>
+            <span class="btn-label">RESTART</span>
+          </button>
+          <button id="btn-pause-settings" class="cyber-btn">
+            <span class="btn-icon">&#9881;</span>
+            <span class="btn-label">SETTINGS</span>
+          </button>
+          <button id="btn-pause-menu" class="cyber-btn">
+            <span class="btn-icon">&#8962;</span>
+            <span class="btn-label">MAIN MENU</span>
+          </button>
+        </div>
+        <p class="modal-footer-note">STAY FOCUSED...</p>
+      </div>
+    </div>
+
+    <!-- OVERLAY: LEVEL COMPLETE -->
+    <div id="overlay-victory" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Level Complete">
+      <div class="modal-card modal-victory">
+        <div class="status-emblem emblem-green">
+          <span>&#10004;</span>
+        </div>
+        <h2 class="modal-title-victory">LEVEL<br />COMPLETE!</h2>
+        <div class="result-stats">
+          <div class="result-row">
+            <span>SCORE</span>
+            <strong><span class="text-red">&#9733;</span> <span id="victory-score">650</span></strong>
+          </div>
+          <div class="result-row">
+            <span>TIME</span>
+            <strong><span class="text-silver">&#9201;</span> <span id="victory-time">42s</span></strong>
+          </div>
+        </div>
+        <div id="victory-stars" class="stars-row" aria-label="Star Rating">
+          <span class="star earned">&#9733;</span>
+          <span class="star earned">&#9733;</span>
+          <span class="star earned">&#9733;</span>
+        </div>
+        <div class="modal-btn-stack">
+          <button id="btn-victory-next" class="cyber-btn cyber-btn-green">
+            <span class="btn-icon">&#9654;&#9654;</span>
+            <span class="btn-label">NEXT LEVEL</span>
+          </button>
+          <button id="btn-victory-menu" class="cyber-btn">
+            <span class="btn-icon">&#8962;</span>
+            <span class="btn-label">MAIN MENU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: GAME OVER -->
+    <div id="overlay-gameover" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Game Over">
+      <div class="modal-card modal-gameover">
+        <div class="status-emblem emblem-red">
+          <span>&#9760;</span>
+        </div>
+        <h2 class="modal-title-gameover">GAME OVER</h2>
+        <p id="gameover-reason" class="gameover-reason">The alarm has been triggered!</p>
+        <div class="modal-btn-stack">
+          <button id="btn-gameover-retry" class="cyber-btn cyber-btn-primary">
+            <span class="btn-icon">&#8635;</span>
+            <span class="btn-label">RETRY</span>
+          </button>
+          <button id="btn-gameover-menu" class="cyber-btn">
+            <span class="btn-icon">&#8962;</span>
+            <span class="btn-label">MAIN MENU</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- OVERLAY: QUIT / STANDBY CONFIRMATION -->
+    <div id="overlay-quit" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-label="Session Terminated">
+      <div class="modal-card modal-gameover">
+        <div class="status-emblem emblem-red">
+          <span>&#9099;</span>
+        </div>
+        <h2 class="modal-title-gameover" style="font-size: 1.7rem;">DISCONNECT?</h2>
+        <p class="gameover-reason">Terminate active G0346 terminal session?</p>
+        <div class="modal-btn-stack">
+          <button id="btn-quit-return" class="cyber-btn cyber-btn-primary">
+            <span class="btn-icon">&#9654;</span>
+            <span class="btn-label">RETURN TO TERMINAL</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
