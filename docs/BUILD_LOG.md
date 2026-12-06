@@ -47,3 +47,4 @@
 - [050] Verify compact HUD below 560px
 - [051] Verify Level Select lock badge styling
 - [052] Verify Instructions screen control table
+- [053] Verify Settings reset progress action
