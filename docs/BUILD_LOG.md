@@ -45,3 +45,4 @@
 - [048] Verify mobile rotate bar visibility
 - [049] Verify responsive layout below 900px
 - [050] Verify compact HUD below 560px
+- [051] Verify Level Select lock badge styling
