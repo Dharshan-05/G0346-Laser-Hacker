@@ -39,3 +39,4 @@
 - [042] Verify keyboard rotation shortcut R
 - [043] Verify fine rotation shortcuts Q and E
 - [044] Verify ESC pause/resume toggle
+- [045] Verify right-click context menu suppression
