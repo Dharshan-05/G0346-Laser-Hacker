@@ -3,3 +3,4 @@
 - [006] Verify menu button hover transitions
 - [007] Verify crimson corner bracket alignment
 - [008] Verify Level 1 emitter alignment
+- [009] Verify Level 1 mirror pivot geometry
