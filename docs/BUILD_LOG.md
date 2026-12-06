@@ -10,3 +10,4 @@
 - [013] Verify Level 2 patrol waypoint reversal
 - [014] Verify ray-segment epsilon tolerance
 - [015] Verify ray-AABB corner collision handling
+- [016] Verify ray-circle receiver intersection
