@@ -65,3 +65,4 @@
 - [068] Verify max reflection infinite-loop cap
 - [069] Verify ray origin offset after bounce
 - [070] Verify unified beam render and collision path
+- [071] Verify laser outer crimson bloom pass
