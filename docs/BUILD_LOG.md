@@ -38,3 +38,4 @@
 - [041] Verify hint toggle shortcut H
 - [042] Verify keyboard rotation shortcut R
 - [043] Verify fine rotation shortcuts Q and E
+- [044] Verify ESC pause/resume toggle
