@@ -29,3 +29,4 @@
 - [032] Verify resume restores exact game state
 - [033] Verify restart resets timer and moves
 - [034] Verify victory star rating thresholds
+- [035] Verify Level 2 unlock persistence
