@@ -1,11 +1,15 @@
-export const SAVE_STORAGE_KEY = 'g0346_laser_hacker_save_v1';
+import { TOTAL_LEVELS } from './levelManager.js';
+
+export const SAVE_STORAGE_KEY = 'g0346_laser_hacker_save_v2';
 
 export function getDefaultProgress() {
   return {
     unlockedLevels: [1],
     completedLevels: [],
     bestScores: {},
+    bestTimes: {},
     bestStars: {},
+    campaignCompleted: false,
     settings: {
       muted: false,
       sfxVolume: 0.75,
@@ -27,13 +31,15 @@ export function loadProgress(storage = typeof localStorage !== 'undefined' ? loc
 
     return {
       unlockedLevels: Array.isArray(parsed.unlockedLevels) && parsed.unlockedLevels.length
-        ? Array.from(new Set([1, ...parsed.unlockedLevels.filter((n) => Number.isInteger(n))]))
+        ? Array.from(new Set([1, ...parsed.unlockedLevels.filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_LEVELS)]))
         : [1],
       completedLevels: Array.isArray(parsed.completedLevels)
-        ? Array.from(new Set(parsed.completedLevels.filter((n) => Number.isInteger(n))))
+        ? Array.from(new Set(parsed.completedLevels.filter((n) => Number.isInteger(n) && n >= 1 && n <= TOTAL_LEVELS)))
         : [],
       bestScores: parsed.bestScores && typeof parsed.bestScores === 'object' ? parsed.bestScores : {},
+      bestTimes: parsed.bestTimes && typeof parsed.bestTimes === 'object' ? parsed.bestTimes : {},
       bestStars: parsed.bestStars && typeof parsed.bestStars === 'object' ? parsed.bestStars : {},
+      campaignCompleted: Boolean(parsed.campaignCompleted),
       settings: {
         muted: Boolean(parsed.settings?.muted),
         sfxVolume: typeof parsed.settings?.sfxVolume === 'number' ? Math.max(0, Math.min(1, parsed.settings.sfxVolume)) : 0.75,
@@ -56,38 +62,43 @@ export function saveProgress(progress, storage = typeof localStorage !== 'undefi
   }
 }
 
-/**
- * Computes completion score and 1-3 star rating.
- * Level 1 does not punish experimentation (minimum 500 base + efficiency + time).
- */
 export function calculateScore({ levelId, elapsedSec, moves, optimalMoves }) {
-  const baseReward = 500;
+  const baseReward = 500 + levelId * 25;
   const extraMoves = Math.max(0, moves - optimalMoves);
-  const efficiencyBonus = levelId === 1
+  const efficiencyBonus = levelId <= 4
     ? Math.max(100, 200 - extraMoves * 10)
     : Math.max(0, 250 - extraMoves * 25);
 
-  const timeBonus = Math.max(0, Math.round(250 - elapsedSec * 3));
+  const timeBonus = Math.max(0, Math.round(250 - elapsedSec * 2.5));
   const totalScore = baseReward + efficiencyBonus + timeBonus;
 
   let stars = 1;
-  if (totalScore >= 800) stars = 3;
-  else if (totalScore >= 650) stars = 2;
+  if (totalScore >= baseReward + 280) stars = 3;
+  else if (totalScore >= baseReward + 140) stars = 2;
 
   return { totalScore, stars };
 }
 
-export function recordLevelCompletion(progress, levelId, score, stars) {
+export function recordLevelCompletion(progress, levelId, score, stars, elapsedSec = null) {
   if (!progress.completedLevels.includes(levelId)) {
     progress.completedLevels.push(levelId);
   }
   const nextLevel = levelId + 1;
-  if (nextLevel <= 2 && !progress.unlockedLevels.includes(nextLevel)) {
+  if (nextLevel <= TOTAL_LEVELS && !progress.unlockedLevels.includes(nextLevel)) {
     progress.unlockedLevels.push(nextLevel);
+  }
+  if (levelId === TOTAL_LEVELS) {
+    progress.campaignCompleted = true;
   }
   const prevBest = progress.bestScores[levelId] || 0;
   if (score > prevBest) {
     progress.bestScores[levelId] = score;
+  }
+  if (typeof elapsedSec === 'number' && elapsedSec > 0) {
+    const prevTime = progress.bestTimes[levelId];
+    if (prevTime === undefined || elapsedSec < prevTime) {
+      progress.bestTimes[levelId] = Math.round(elapsedSec);
+    }
   }
   const prevStars = progress.bestStars[levelId] || 0;
   if (stars > prevStars) {
