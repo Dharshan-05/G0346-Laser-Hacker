@@ -25,3 +25,4 @@
 - [028] Verify hazard tripwire stripe rendering
 - [029] Verify pause overlay backdrop blur
 - [030] Verify pause stops animation loop
+- [031] Verify pause halts blocker movement
