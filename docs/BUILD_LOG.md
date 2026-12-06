@@ -57,3 +57,4 @@
 - [060] Verify Level 1 receiver hitbox radius
 - [061] Verify Level 2 dual-mirror reflection path
 - [062] Verify Level 2 moving blocker speed delta
+- [063] Verify Level 2 patrol waypoint reversal
