@@ -81,3 +81,4 @@
 - [084] Verify victory star rating thresholds
 - [085] Verify Level 2 unlock persistence
 - [086] Verify corrupted localStorage recovery
+- [087] Verify mute toggle audio context guard
