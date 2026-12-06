@@ -69,3 +69,4 @@
 - [072] Verify laser white-hot core pass
 - [073] Verify impact flare rendering
 - [074] Verify particle system spawn cap
+- [075] Verify particle velocity damping
