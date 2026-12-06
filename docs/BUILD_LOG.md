@@ -41,3 +41,4 @@
 - [044] Verify ESC pause/resume toggle
 - [045] Verify right-click context menu suppression
 - [046] Verify mobile touch mirror selection
+- [047] Verify mobile mirror drag clamping
