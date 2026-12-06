@@ -18,3 +18,4 @@
 - [021] Verify laser outer crimson bloom pass
 - [022] Verify laser white-hot core pass
 - [023] Verify impact flare rendering
+- [024] Verify particle system spawn cap
