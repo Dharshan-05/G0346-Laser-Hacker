@@ -48,3 +48,4 @@
 - [051] Verify Level Select lock badge styling
 - [052] Verify Instructions screen control table
 - [053] Verify Settings reset progress action
+- [054] Verify Quit modal return action
