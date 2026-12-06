@@ -23,3 +23,4 @@
 - [026] Verify hacker operative floor pad pulse
 - [027] Verify industrial tile grid contrast
 - [028] Verify hazard tripwire stripe rendering
+- [029] Verify pause overlay backdrop blur
