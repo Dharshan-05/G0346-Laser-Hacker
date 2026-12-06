@@ -82,3 +82,4 @@
 - [085] Verify Level 2 unlock persistence
 - [086] Verify corrupted localStorage recovery
 - [087] Verify mute toggle audio context guard
+- [088] Verify SFX volume slider persistence
