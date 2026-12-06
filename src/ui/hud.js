@@ -1,6 +1,6 @@
-import { LEVEL_DEFINITIONS } from '../levels.js';
+import { TOTAL_LEVELS } from '../levelManager.js';
 
-export function createHudUI({ onPause, onRestart, onRotateSelected }) {
+export function createHudUI({ onPause, onRestart, onRotateSelected, onInteract }) {
   const elLevel = document.getElementById('hud-level');
   const elScore = document.getElementById('hud-score');
   const elTimer = document.getElementById('hud-timer');
@@ -15,6 +15,7 @@ export function createHudUI({ onPause, onRestart, onRotateSelected }) {
 
   const elMirrorBar = document.getElementById('mirror-controls-bar');
   const elMirrorLabel = document.getElementById('selected-mirror-label');
+  const elInteractBtn = document.getElementById('btn-mobile-interact');
 
   document.getElementById('btn-hud-pause')?.addEventListener('click', onPause);
   document.getElementById('btn-hud-restart')?.addEventListener('click', onRestart);
@@ -24,15 +25,25 @@ export function createHudUI({ onPause, onRestart, onRotateSelected }) {
   document.getElementById('btn-rotate-cw')?.addEventListener('click', () => onRotateSelected(15));
 
   function setLevelMeta(level, showHints) {
-    const total = String(LEVEL_DEFINITIONS.length).padStart(2, '0');
+    const total = String(TOTAL_LEVELS).padStart(2, '0');
     if (elLevel) elLevel.innerHTML = `<em class="text-red">${level.code}</em> / ${total}`;
     if (elObjective) elObjective.textContent = level.objective;
-    if (elSector) elSector.textContent = level.title;
+    if (elSector) elSector.textContent = `${level.stage} • ${level.title}`;
     if (elHintText) elHintText.textContent = level.hint;
     if (elHintPanel) elHintPanel.classList.toggle('hidden', !showHints);
   }
 
-  function update({ score, timeLimit, timeRemaining, elapsedSec, bounces, moves, receiverActivated, selectedMirror, showHints }) {
+  function update({
+    score,
+    timeLimit,
+    timeRemaining,
+    bounces,
+    moves,
+    receiverActivated,
+    selectedMirror,
+    nearbyInteractable,
+    showHints
+  }) {
     if (elScore) elScore.textContent = String(score);
     if (elTimer) {
       if (timeLimit === null) {
@@ -61,11 +72,17 @@ export function createHudUI({ onPause, onRestart, onRotateSelected }) {
       elHintPanel.classList.toggle('hidden', !showHints);
     }
 
+    if (elInteractBtn) {
+      elInteractBtn.disabled = !nearbyInteractable;
+      elInteractBtn.textContent = nearbyInteractable ? nearbyInteractable.label : '[F] INTERACT';
+    }
+
     if (elMirrorBar && elMirrorLabel) {
       if (selectedMirror) {
         elMirrorBar.classList.remove('hidden');
         const deg = Math.round(selectedMirror.angleDeg);
-        elMirrorLabel.textContent = `${selectedMirror.id.toUpperCase()} • ${deg}°${selectedMirror.movable ? ' (DRAG)' : ''}`;
+        const tag = selectedMirror.kind === 'splitter' ? 'SPLITTER' : selectedMirror.id.toUpperCase();
+        elMirrorLabel.textContent = `${tag} • ${deg}°${selectedMirror.movable ? ' (DRAG)' : ''}`;
       } else {
         elMirrorBar.classList.add('hidden');
       }

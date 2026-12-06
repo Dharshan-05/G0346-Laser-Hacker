@@ -1,17 +1,31 @@
 import { LEVEL_DEFINITIONS, loadLevelInstance } from './levels.js';
+import { getNextLevelId, TOTAL_LEVELS } from './levelManager.js';
 import { updateBlockers } from './blocker.js';
+import { isPlayerDetectedByCamera, updateCameras } from './camera.js';
 import { traceLaserPath } from './laser.js';
 import { moveMirror, rotateMirror } from './mirror.js';
+import { clearMovementKeys, updatePlayerMovement } from './movement.js';
+import { createPlayer } from './player.js';
+import { findNearbyInteractable, isPlayerInsideExit } from './receiver.js';
 import { evaluateAlarmState } from './alarm.js';
 import { calculateScore, recordLevelCompletion, saveProgress } from './state.js';
 import { renderScene } from './renderer.js';
 import { createParticleSystem } from './particles.js';
 
-export function createGameController({ canvas, progress, audio, hud, overlays, onExitToMenu }) {
+export function createGameController({
+  canvas,
+  movementInput,
+  progress,
+  audio,
+  hud,
+  overlays,
+  onExitToMenu
+}) {
   const ctx = canvas.getContext('2d');
   const particles = createParticleSystem();
 
   let currentLevel = null;
+  let player = null;
   let laserResult = null;
   let selectedMirrorId = null;
   let status = 'idle'; // 'idle' | 'playing' | 'paused' | 'victory_pending' | 'victory' | 'gameover'
@@ -47,10 +61,17 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
     rafId = requestAnimationFrame(tick);
   }
 
+  function getInteractiveOptics() {
+    if (!currentLevel) return [];
+    return [...(currentLevel.mirrors || []), ...(currentLevel.splitters || [])];
+  }
+
   function startLevel(levelId) {
     stopLoop();
+    clearMovementKeys(movementInput);
     currentLevel = loadLevelInstance(levelId);
-    selectedMirrorId = currentLevel.mirrors[0]?.id ?? null;
+    player = createPlayer(currentLevel.playerSpawn);
+    selectedMirrorId = getInteractiveOptics()[0]?.id ?? null;
     elapsedSec = 0;
     timeRemaining = currentLevel.timeLimit ?? 0;
     moves = 0;
@@ -61,7 +82,7 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
     overlays.hideAll();
     hud.setLevelMeta(currentLevel, progress.settings.showHints);
 
-    laserResult = traceLaserPath(currentLevel);
+    laserResult = traceLaserPath({ ...currentLevel, player });
     syncHud();
     render();
     audio.startAmbience();
@@ -71,6 +92,7 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
   function pauseGame() {
     if (status !== 'playing') return;
     status = 'paused';
+    clearMovementKeys(movementInput);
     stopLoop();
     audio.stopAmbience();
     overlays.showPause();
@@ -79,6 +101,7 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
   function resumeGame() {
     if (status !== 'paused') return;
     status = 'playing';
+    clearMovementKeys(movementInput);
     overlays.hideAll();
     audio.startAmbience();
     startLoop();
@@ -91,6 +114,7 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
 
   function exitToMenu() {
     status = 'idle';
+    clearMovementKeys(movementInput);
     stopLoop();
     audio.stopAmbience();
     overlays.hideAll();
@@ -99,7 +123,8 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
 
   function selectMirror(mirrorId) {
     if (status !== 'playing' || !currentLevel) return;
-    if (mirrorId && currentLevel.mirrors.some((m) => m.id === mirrorId)) {
+    const optics = getInteractiveOptics();
+    if (mirrorId && optics.some((m) => m.id === mirrorId)) {
       if (selectedMirrorId !== mirrorId) {
         selectedMirrorId = mirrorId;
         audio.playSelect();
@@ -112,15 +137,16 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
 
   function rotateSelectedOrTarget(mirrorId, deltaDeg) {
     if (status !== 'playing' || !currentLevel) return;
-    const targetId = mirrorId || selectedMirrorId || currentLevel.mirrors[0]?.id;
-    const mirror = currentLevel.mirrors.find((m) => m.id === targetId);
+    const optics = getInteractiveOptics();
+    const targetId = mirrorId || selectedMirrorId || optics[0]?.id;
+    const mirror = optics.find((m) => m.id === targetId);
     if (!mirror) return;
 
     selectedMirrorId = mirror.id;
     if (rotateMirror(mirror, deltaDeg)) {
       moves++;
       audio.playRotate();
-      laserResult = traceLaserPath(currentLevel);
+      laserResult = traceLaserPath({ ...currentLevel, player });
       particles.spawn(mirror.x, mirror.y, { count: 5, color: '#9be8ff', speedMax: 70, life: 0.3 });
       syncHud();
     }
@@ -128,11 +154,53 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
 
   function moveTargetMirror(mirrorId, x, y) {
     if (status !== 'playing' || !currentLevel) return;
-    const mirror = currentLevel.mirrors.find((m) => m.id === mirrorId);
+    const mirror = getInteractiveOptics().find((m) => m.id === mirrorId);
     if (!mirror) return;
     if (moveMirror(mirror, x, y)) {
-      laserResult = traceLaserPath(currentLevel);
+      laserResult = traceLaserPath({ ...currentLevel, player });
       syncHud();
+    }
+  }
+
+  function interactNearby() {
+    if (status !== 'playing' || !currentLevel || !player) return;
+    const nearby = findNearbyInteractable(player, currentLevel);
+    if (!nearby) return;
+
+    if (nearby.type === 'terminal' && !nearby.target.activated) {
+      nearby.target.activated = true;
+      for (const doorId of nearby.target.opensDoors || []) {
+        const door = currentLevel.doors.find((d) => d.id === doorId);
+        if (door) door.open = true;
+      }
+      for (const camId of nearby.target.disablesCameras || []) {
+        const cam = currentLevel.cameras.find((c) => c.id === camId);
+        if (cam) cam.active = false;
+      }
+      audio.playSelect();
+      particles.spawn(nearby.target.x, nearby.target.y, { count: 16, color: '#38d2ff', speedMax: 120, life: 0.45 });
+      laserResult = traceLaserPath({ ...currentLevel, player });
+      syncHud();
+    } else if (nearby.type === 'exit' && currentLevel.exit?.unlocked) {
+      triggerVictory();
+    }
+  }
+
+  function triggerVictory() {
+    if (status !== 'playing') return;
+    status = 'victory_pending';
+    clearMovementKeys(movementInput);
+    victoryDelay = 0.35;
+    audio.playVictory();
+    const target = currentLevel.exit || currentLevel.receivers[0];
+    if (target) {
+      particles.spawn(target.x + (target.width ? target.width / 2 : 0), target.y + (target.height ? target.height / 2 : 0), {
+        count: 28,
+        color: '#18e66d',
+        speedMax: 170,
+        life: 0.65,
+        size: 3.2
+      });
     }
   }
 
@@ -143,7 +211,7 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
   }
 
   function update(dt) {
-    if (!currentLevel) return;
+    if (!currentLevel || !player) return;
     animTime += dt;
 
     if (status === 'playing') {
@@ -152,10 +220,16 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
         timeRemaining = Math.max(0, timeRemaining - dt);
       }
 
+      updatePlayerMovement(player, movementInput, dt, {
+        roomBounds: currentLevel.roomBounds,
+        blockers: currentLevel.blockers,
+        doors: currentLevel.doors
+      });
       updateBlockers(currentLevel.blockers, dt);
-      laserResult = traceLaserPath(currentLevel);
+      updateCameras(currentLevel.cameras, dt);
 
-      // Subtle laser impact sparks
+      laserResult = traceLaserPath({ ...currentLevel, player });
+
       if (Math.random() < 0.35 && laserResult.impactPoints.length > 0) {
         const pt = laserResult.impactPoints[laserResult.impactPoints.length - 1];
         particles.spawn(pt.x, pt.y, {
@@ -166,15 +240,21 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
         });
       }
 
+      const cameraDetected = (currentLevel.cameras || []).some((cam) =>
+        isPlayerDetectedByCamera(cam, player, currentLevel.blockers, currentLevel.doors)
+      );
+
       const alarmState = evaluateAlarmState({
         laserResult,
-        receiver: currentLevel.receiver,
+        receivers: currentLevel.receivers,
+        cameraDetected,
         timeRemaining,
         timeLimit: currentLevel.timeLimit
       });
 
       if (alarmState.alarmTriggered) {
         status = 'gameover';
+        clearMovementKeys(movementInput);
         stopLoop();
         audio.stopAmbience();
         audio.playAlarm();
@@ -183,17 +263,13 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
         return;
       }
 
-      if (alarmState.receiverActivated) {
-        status = 'victory_pending';
-        victoryDelay = 0.38;
-        audio.playVictory();
-        particles.spawn(currentLevel.receiver.x, currentLevel.receiver.y, {
-          count: 26,
-          color: '#18e66d',
-          speedMax: 160,
-          life: 0.65,
-          size: 3.2
-        });
+      if (currentLevel.exit) {
+        currentLevel.exit.unlocked = alarmState.receiverActivated;
+        if (currentLevel.exit.unlocked && isPlayerInsideExit(player, currentLevel.exit)) {
+          triggerVictory();
+        }
+      } else if (alarmState.receiverActivated) {
+        triggerVictory();
       }
 
       particles.update(dt);
@@ -211,15 +287,18 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
           moves,
           optimalMoves: currentLevel.optimalMoves
         });
-        recordLevelCompletion(progress, currentLevel.id, totalScore, stars);
+        recordLevelCompletion(progress, currentLevel.id, totalScore, stars, elapsedSec);
         saveProgress(progress);
 
-        const hasNextLevel = LEVEL_DEFINITIONS.some((l) => l.id === currentLevel.id + 1);
+        const nextId = getNextLevelId(currentLevel.id);
         overlays.showVictory({
+          levelId: currentLevel.id,
+          totalLevels: TOTAL_LEVELS,
           score: totalScore,
           elapsedSec,
           stars,
-          hasNextLevel
+          hasNextLevel: nextId !== null,
+          isCampaignComplete: currentLevel.id === TOTAL_LEVELS
         });
       }
     }
@@ -233,7 +312,9 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
       moves,
       optimalMoves: currentLevel.optimalMoves
     });
-    const selectedMirror = currentLevel.mirrors.find((m) => m.id === selectedMirrorId) || null;
+    const selectedMirror = getInteractiveOptics().find((m) => m.id === selectedMirrorId) || null;
+    const nearby = findNearbyInteractable(player, currentLevel);
+    const allHit = (currentLevel.receivers || []).every((r) => (laserResult?.receiverHitIds || []).includes(r.id));
 
     hud.update({
       score: preview.totalScore,
@@ -242,15 +323,17 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
       elapsedSec,
       bounces: laserResult?.bounces ?? 0,
       moves,
-      receiverActivated: status === 'victory_pending' || status === 'victory',
+      receiverActivated: allHit,
       selectedMirror,
+      nearbyInteractable: nearby,
       showHints: progress.settings.showHints
     });
   }
 
   function render() {
-    if (!currentLevel) return;
-    renderScene(ctx, currentLevel, laserResult, particles, animTime, selectedMirrorId);
+    if (!currentLevel || !player) return;
+    const nearby = status === 'playing' ? findNearbyInteractable(player, currentLevel) : null;
+    renderScene(ctx, currentLevel, player, laserResult, particles, animTime, selectedMirrorId, nearby);
   }
 
   return {
@@ -262,9 +345,11 @@ export function createGameController({ canvas, progress, audio, hud, overlays, o
     selectMirror,
     rotateSelectedOrTarget,
     moveTargetMirror,
+    interactNearby,
     toggleHint,
     getStatus: () => status,
     getCurrentLevel: () => currentLevel,
-    getMirrors: () => currentLevel?.mirrors ?? []
+    getPlayer: () => player,
+    getMirrors: getInteractiveOptics
   };
 }

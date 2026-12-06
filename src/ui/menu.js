@@ -29,6 +29,7 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
       const unlocked = progress.unlockedLevels.includes(lvl.id);
       const completed = progress.completedLevels.includes(lvl.id);
       const bestScore = progress.bestScores[lvl.id] ?? 0;
+      const bestTime = progress.bestTimes[lvl.id];
       const bestStars = progress.bestStars[lvl.id] ?? 0;
 
       const card = document.createElement('article');
@@ -37,6 +38,7 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
       const statusText = completed ? 'COMPLETED' : unlocked ? 'UNLOCKED' : 'LOCKED';
       const statusClass = completed ? 'completed' : unlocked ? '' : 'locked';
       const starsStr = '★'.repeat(bestStars) + '☆'.repeat(3 - bestStars);
+      const timeStr = bestTime !== undefined ? `${bestTime}s` : '--';
 
       card.innerHTML = `
         <div class="level-card-top">
@@ -46,8 +48,8 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
         <h3 class="level-card-title">${lvl.title}</h3>
         <p class="level-card-desc">${lvl.description}</p>
         <div class="level-card-meta">
-          <span>DIFFICULTY: ${lvl.difficulty.toUpperCase()}</span>
-          <span>BEST: ${bestScore} (${starsStr})</span>
+          <span>${lvl.difficulty.toUpperCase()}</span>
+          <span>BEST: ${bestScore} (${timeStr}) ${starsStr}</span>
         </div>
         <button class="cyber-btn ${unlocked ? 'cyber-btn-primary' : ''}" ${unlocked ? '' : 'disabled'}>
           <span class="btn-icon">${unlocked ? '▶' : '🔒'}</span>
@@ -67,7 +69,6 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
     }
   }
 
-  // Main menu buttons
   document.getElementById('btn-menu-play')?.addEventListener('click', () => {
     audio.unlock();
     audio.playClick();
@@ -99,7 +100,6 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
     document.getElementById('overlay-quit')?.classList.add('hidden');
   });
 
-  // Back buttons
   document.getElementById('btn-levels-back')?.addEventListener('click', () => {
     audio.playClick();
     showScreen('menu');
@@ -113,13 +113,13 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
     showScreen(settingsReturnTarget);
   });
 
-  // Settings controls
   const muteBtn = document.getElementById('setting-mute');
   const sfxSlider = document.getElementById('setting-sfx-volume');
   const sfxVal = document.getElementById('sfx-volume-val');
   const ambSlider = document.getElementById('setting-ambience-volume');
   const ambVal = document.getElementById('ambience-volume-val');
   const hintsBtn = document.getElementById('setting-hints');
+  const fullscreenBtn = document.getElementById('setting-fullscreen');
   const resetBtn = document.getElementById('btn-reset-progress');
 
   function syncSettingsUI() {
@@ -172,7 +172,20 @@ export function createMenuUI({ progress, onPlay, onSelectLevel, onSettingsChange
     audio.playClick();
   });
 
+  fullscreenBtn?.addEventListener('click', () => {
+    audio.playClick();
+    if (!document.fullscreenElement) {
+      document.documentElement.requestFullscreen?.().catch(() => {});
+    } else {
+      document.exitFullscreen?.().catch(() => {});
+    }
+  });
+
   resetBtn?.addEventListener('click', () => {
+    const confirmed = typeof window.confirm === 'function'
+      ? window.confirm('Reset all 20 levels, best scores, and stars?')
+      : true;
+    if (!confirmed) return;
     onResetProgress();
     syncSettingsUI();
     renderLevelCards();

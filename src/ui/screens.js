@@ -9,6 +9,8 @@ export function createOverlaysUI({
   const victoryOverlay = document.getElementById('overlay-victory');
   const gameoverOverlay = document.getElementById('overlay-gameover');
 
+  const victoryTitle = document.getElementById('victory-title');
+  const victorySub = document.getElementById('victory-subtitle');
   const victoryScore = document.getElementById('victory-score');
   const victoryTime = document.getElementById('victory-time');
   const victoryStars = document.getElementById('victory-stars');
@@ -37,8 +39,17 @@ export function createOverlaysUI({
     pauseOverlay?.classList.remove('hidden');
   }
 
-  function showVictory({ score, elapsedSec, stars, hasNextLevel }) {
+  function showVictory({ score, elapsedSec, stars, hasNextLevel, isCampaignComplete }) {
     hideAll();
+    if (victoryTitle) {
+      victoryTitle.innerHTML = isCampaignComplete ? 'CAMPAIGN<br />COMPLETE!' : 'LEVEL<br />COMPLETE!';
+    }
+    if (victorySub) {
+      victorySub.textContent = isCampaignComplete
+        ? 'All 20 security sectors breached. Master Hacker certified!'
+        : '';
+      victorySub.classList.toggle('hidden', !isCampaignComplete);
+    }
     if (victoryScore) victoryScore.textContent = String(score);
     if (victoryTime) victoryTime.textContent = `${Math.max(1, Math.round(elapsedSec))}s`;
     if (victoryStars) {

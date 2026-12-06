@@ -721,6 +721,42 @@ kbd {
   border-color: var(--white);
 }
 
+.mobile-touch-pad {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  display: none;
+  align-items: flex-end;
+  gap: 10px;
+  z-index: 12;
+}
+.dpad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 36px);
+  grid-template-rows: repeat(2, 36px);
+  gap: 4px;
+}
+.dpad-btn {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  background: rgba(16, 20, 28, 0.88);
+  border: 1px solid var(--border-silver);
+  color: var(--white);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+.dpad-btn:active {
+  background: var(--crimson-dark);
+  border-color: var(--crimson);
+}
+@media (hover: none), (max-width: 900px) {
+  .mobile-touch-pad {
+    display: flex;
+  }
+}
+
 /* Sidebar */
 .game-sidebar {
   display: flex;
