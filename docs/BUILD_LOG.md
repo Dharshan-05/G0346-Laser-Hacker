@@ -7,3 +7,4 @@
 - [010] Verify Level 1 receiver hitbox radius
 - [011] Verify Level 2 dual-mirror reflection path
 - [012] Verify Level 2 moving blocker speed delta
+- [013] Verify Level 2 patrol waypoint reversal
