@@ -34,3 +34,4 @@
 - [037] Verify mute toggle audio context guard
 - [038] Verify SFX volume slider persistence
 - [039] Verify ambience volume slider persistence
+- [040] Verify ambience stops on pause and menu
