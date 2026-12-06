@@ -85,3 +85,4 @@
 - [088] Verify SFX volume slider persistence
 - [089] Verify ambience volume slider persistence
 - [090] Verify ambience stops on pause and menu
+- [091] Verify hint toggle shortcut H
