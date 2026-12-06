@@ -62,3 +62,4 @@
 - [065] Verify ray-AABB corner collision handling
 - [066] Verify ray-circle receiver intersection
 - [067] Verify reflection normal orientation guard
+- [068] Verify max reflection infinite-loop cap
