@@ -63,3 +63,4 @@
 - [066] Verify ray-circle receiver intersection
 - [067] Verify reflection normal orientation guard
 - [068] Verify max reflection infinite-loop cap
+- [069] Verify ray origin offset after bounce
