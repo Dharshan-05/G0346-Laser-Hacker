@@ -1,34 +1,35 @@
-# G0346: LASER HACKER
+# G0346: LASER HACKER (20-Level Edition)
 
-**Genre:** Stealth / Puzzle  
+**Genre:** Stealth / Puzzle / Logic  
 **Platform:** Desktop & Mobile Web Browser (HTML5 Canvas + ES Modules + CSS)
 
-Redirect security laser beams using interactive mirrors to disarm the facility alarm receiver while avoiding moving security blockers and hazard tripwires.
+Infiltrate a 20-sector security facility: move your hacker operative with WASD or Arrow Keys, redirect security lasers using mirrors and splitters, hack terminals, evade sweeping security cameras and moving barriers, disarm alarm receivers, and reach the exit.
 
-## Features
+## Campaign (20 Playable Levels)
 
-- **Reference-Accurate Cyberpunk Stealth UI**: Deep black/charcoal industrial surfaces, crimson neon laser glow, metallic chamfered controls, and dedicated screens for Main Menu, Level Select, Instructions, Settings, Gameplay HUD, Pause, Level Complete, and Game Over.
-- **Deterministic Laser Raycasting & Reflection Physics**: Real vector reflection ($r = d - 2(d \cdot n)n$) with unified rendering and collision geometry, multi-bounce support, origin offset, and infinite-reflection protection.
-- **Two Playable Levels**:
-  - **Level 01 — Training Protocol**: Introductory single-mirror reflection puzzle with no time limit.
-  - **Level 02 — Moving Security**: Multi-mirror routing with moving security blockers, movable mirror dragging, and a countdown timer.
-- **Audio & Visual Polish**: Web Audio API procedural sound effects, subtle electronic ambience, particle sparks, and pulsing laser bloom.
-- **Persistent Progress**: Best scores, star ratings, unlocked levels, and audio/hint settings saved to `localStorage`.
+- **Stage 1 — Training (01–04)**: First Contact, Reflection Basics, Security Grid, First Breach
+- **Stage 2 — Infiltration (05–08)**: Moving Barriers, Double Reflection, Camera Blind Spot, Timed Access
+- **Stage 3 — Advanced Hacking (09–12)**: Multiple Emitters, Lockdown, Mirror Maze, Patrol Protocol
+- **Stage 4 — High Security (13–16)**: Split Path, Dual Receiver, Security Network, Overload
+- **Stage 5 — Master Hacker (17–20)**: Complex Reflection, Zero Visibility, Total Lockdown, Final Breach
 
 ## Controls
 
 ### Desktop
-- **Left Click**: Select mirror
-- **Drag**: Reposition movable mirror (Level 02)
-- **Right Click** or **R**: Rotate selected mirror (`+15°`)
-- **Q / E**: Fine-rotate selected mirror (`-5°` / `+5°`)
-- **H**: Toggle hint panel
+- **W A S D** or **Arrow Keys**: Move hacker operative (simultaneous 8-way normalized movement)
+- **Left Click**: Select mirror or laser splitter
+- **Mouse Drag**: Reposition movable mirrors
+- **Q / E** or **Right Click**: Rotate selected mirror/splitter (`-15°` / `+15°`)
+- **F / SPACE**: Hack nearby security terminal or enter unlocked exit
+- **R**: Restart current level (with confirmation)
+- **H**: Toggle tactical hint
 - **ESC**: Pause / Resume
 
 ### Mobile / Touch
-- **Tap**: Select mirror
-- **Drag**: Move supported mirror
-- **On-Screen Rotate Bar**: `-15°`, `-5°`, `+5°`, `+15°`
+- **On-Screen D-Pad**: Move hacker operative
+- **INTERACT Button**: Hack nearby terminal or enter exit
+- **Tap / Drag**: Select or move supported mirrors
+- **Rotate Bar**: `-15°`, `-5°`, `+5°`, `+15°`
 
 ## Running Locally
 
@@ -38,7 +39,7 @@ Requires **Node.js 18+** (zero external npm dependencies).
 npm start
 ```
 
-Then open `http://127.0.0.1:4173` in your browser.
+Open `http://127.0.0.1:4173` in your browser.
 
 ## Running Automated Tests
 
@@ -46,38 +47,4 @@ Then open `http://127.0.0.1:4173` in your browser.
 npm test
 ```
 
-## Project Structure
-
-```text
-├── index.html
-├── style.css
-├── package.json
-├── README.md
-├── assets/
-│   └── backgrounds/
-│       └── menu-bg.jpg
-├── scripts/
-│   └── server.js
-├── src/
-│   ├── main.js
-│   ├── game.js
-│   ├── state.js
-│   ├── input.js
-│   ├── renderer.js
-│   ├── physics.js
-│   ├── laser.js
-│   ├── mirror.js
-│   ├── blocker.js
-│   ├── alarm.js
-│   ├── collision.js
-│   ├── levels.js
-│   ├── audio.js
-│   ├── particles.js
-│   └── ui/
-│       ├── menu.js
-│       ├── hud.js
-│       └── screens.js
-└── tests/
-    ├── physics.test.js
-    └── game.test.js
-```
+Runs 33 automated tests covering player movement (WASD/Arrows, diagonal normalization, wall/obstacle collision), laser physics (reflection, multi-bounce, splitters, max-reflection cap), persistence, and all 20 levels individually.
