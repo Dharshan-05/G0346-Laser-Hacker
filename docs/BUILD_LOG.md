@@ -59,3 +59,4 @@
 - [062] Verify Level 2 moving blocker speed delta
 - [063] Verify Level 2 patrol waypoint reversal
 - [064] Verify ray-segment epsilon tolerance
+- [065] Verify ray-AABB corner collision handling
