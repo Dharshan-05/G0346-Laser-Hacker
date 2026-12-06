@@ -20,3 +20,4 @@
 - [023] Verify impact flare rendering
 - [024] Verify particle system spawn cap
 - [025] Verify particle velocity damping
+- [026] Verify hacker operative floor pad pulse
