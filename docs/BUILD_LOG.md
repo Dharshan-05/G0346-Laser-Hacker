@@ -93,3 +93,4 @@
 - [096] Verify mobile touch mirror selection
 - [097] Verify mobile mirror drag clamping
 - [098] Verify mobile rotate bar visibility
+- [099] Verify responsive layout below 900px
