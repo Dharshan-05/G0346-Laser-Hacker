@@ -87,3 +87,4 @@
 - [090] Verify ambience stops on pause and menu
 - [091] Verify hint toggle shortcut H
 - [092] Verify keyboard rotation shortcut R
+- [093] Verify fine rotation shortcuts Q and E
