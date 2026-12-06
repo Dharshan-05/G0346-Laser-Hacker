@@ -86,3 +86,4 @@
 - [089] Verify ambience volume slider persistence
 - [090] Verify ambience stops on pause and menu
 - [091] Verify hint toggle shortcut H
+- [092] Verify keyboard rotation shortcut R
