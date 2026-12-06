@@ -66,3 +66,4 @@
 - [069] Verify ray origin offset after bounce
 - [070] Verify unified beam render and collision path
 - [071] Verify laser outer crimson bloom pass
+- [072] Verify laser white-hot core pass
